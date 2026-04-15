@@ -1,0 +1,75 @@
+# render.yaml — Deploy to Render.com
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Usage:
+#   1. Push this repo to GitHub
+#   2. Go to https://dashboard.render.com/blueprints
+#   3. Click "New Blueprint Instance" and connect your repo
+#   4. Render auto-detects this file and creates all services
+
+services:
+
+  # ── Django Backend ────────────────────────────────────────────────────────
+  - type: web
+    name: promptnexus-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "*"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: POSTGRES_DB
+        value: promptdb
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: promptnexus-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: promptnexus-db
+          property: password
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: promptnexus-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: promptnexus-db
+          property: port
+      - key: REDIS_HOST
+        fromService:
+          name: promptnexus-redis
+          type: redis
+          property: host
+      - key: REDIS_PORT
+        fromService:
+          name: promptnexus-redis
+          type: redis
+          property: port
+    healthCheckPath: /api/prompts/
+
+  # ── Angular Frontend ──────────────────────────────────────────────────────
+  - type: web
+    name: promptnexus-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    envVars: []
+
+  # ── Redis ─────────────────────────────────────────────────────────────────
+  - type: redis
+    name: promptnexus-redis
+    plan: free
+    maxmemoryPolicy: noeviction
+
+databases:
+  # ── PostgreSQL ─────────────────────────────────────────────────────────────
+  - name: promptnexus-db
+    plan: free
+    databaseName: promptdb

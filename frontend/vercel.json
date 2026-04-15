@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "comment": "Vercel config for Angular frontend. Set BACKEND_URL env var in Vercel dashboard.",
+  "buildCommand": "npm install --legacy-peer-deps && npm run build:prod",
+  "outputDirectory": "dist/frontend/browser",
+  "installCommand": "npm install --legacy-peer-deps",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://promptnexus-backend.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, POST, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Authorization, Content-Type" }
+      ]
+    }
+  ]
+}

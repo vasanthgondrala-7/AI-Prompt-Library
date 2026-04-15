@@ -1,0 +1,36 @@
+# railway.toml — Deploy to Railway
+# Docs: https://docs.railway.app/reference/config-as-code
+#
+# Usage:
+#   1. Install Railway CLI:  npm i -g @railway/cli
+#   2. railway login
+#   3. railway init        (creates a new project)
+#   4. railway up          (deploys from current directory)
+#
+# OR use the Railway dashboard:
+#   1. Go to https://railway.app/new
+#   2. Connect your GitHub repo
+#   3. Railway auto-detects services from this file
+
+[build]
+builder = "DOCKERFILE"
+
+# Railway deploys each service separately.
+# Create 3 services in your Railway project:
+#   - backend  (set Root Directory = /backend)
+#   - frontend (set Root Directory = /frontend)
+#   - Add PostgreSQL plugin
+#   - Add Redis plugin
+#
+# Environment variables to set on the backend service:
+#   SECRET_KEY       = (any random string)
+#   JWT_SECRET       = (any random string)
+#   DEBUG            = False
+#   ALLOWED_HOSTS    = *
+#   POSTGRES_DB      = ${{Postgres.PGDATABASE}}
+#   POSTGRES_USER    = ${{Postgres.PGUSER}}
+#   POSTGRES_PASSWORD= ${{Postgres.PGPASSWORD}}
+#   POSTGRES_HOST    = ${{Postgres.PGHOST}}
+#   POSTGRES_PORT    = ${{Postgres.PGPORT}}
+#   REDIS_HOST       = ${{Redis.REDIS_HOST}}
+#   REDIS_PORT       = ${{Redis.REDIS_PORT}}
